@@ -40,7 +40,7 @@ def Statement : Prop :=
       shannonCapacity H = shannonCapacity G
 ```
 
-Here `G ↪g H` (`SimpleGraph.Embedding G H`) is an injective vertex map $f : V \hookrightarrow \operatorname{Fin} n$ satisfying $H.\mathrm{Adj}(f(u), f(v)) \iff G.\mathrm{Adj}(u, v)$, i.e., an isomorphism onto an induced subgraph of $H$.
+Here `G ↪g H` (`SimpleGraph.Embedding G H`) is an injective vertex map $f : V \hookrightarrow \mathrm{Fin}\,n$ satisfying $H.\mathrm{Adj}(f(u), f(v)) \iff G.\mathrm{Adj}(u, v)$, i.e., an isomorphism onto an induced subgraph of $H$.
 
 In [`Mo109489/Proof.lean`](Mo109489/Proof.lean), we prove its negation (`Mo109489.disproof`), as well as the stronger refutation dropping `H.indepNum = G.indepNum` (`Mo109489.disproof_without_indepNum`):
 
@@ -70,9 +70,9 @@ To overcome this, we combine two incompatible upper-bound mechanisms—a PSD ker
 
 ### Step 1: The 27 Lines on a Cubic Surface and the Schläfli Graph
 
-Let $I = \operatorname{Fin} 27$ index the 27 lines on a smooth cubic surface (6 exceptional curves, 6 conics, and 15 connecting lines). This configuration supplies:
+Let $I = \mathrm{Fin}\,27$ index the 27 lines on a smooth cubic surface (6 exceptional curves, 6 conics, and 15 connecting lines). This configuration supplies:
 
-* **The 16-regular Schläfli graph** $\mathrm{adj}(i, j)$ ($\operatorname{SRG}(27, 16, 10, 8)$).
+* **The 16-regular Schläfli graph** $\mathrm{adj}(i, j)$ ($\mathrm{SRG}(27, 16, 10, 8)$).
 * **Two centered PSD integer Gram matrices** $X_u, X_v \in \mathbb{Z}^{27 \times 27}$ (`xu`, `xv`):
   * $X_u(i, i) = 4$, $X_u(i, j) = 1$ if $\mathrm{adj}(i, j)$, $X_u(i, j) = -2$ if $i \neq j \land \neg\mathrm{adj}(i, j)$, and $X_u^2 = 18 X_u$.
   * $X_v(i, i) = 40$, $X_v(i, j) = -5$ if $\mathrm{adj}(i, j)$, $X_v(i, j) = 4$ if $i \neq j \land \neg\mathrm{adj}(i, j)$, and $X_v^2 = 54 X_v$.
@@ -156,9 +156,9 @@ Suppose $f : G \hookrightarrow H$ is an induced subgraph embedding into a finite
 
 2. **Three families of rectangles in $H^{\boxtimes 2}$ (`Counter.rect`, `Counter.rectApart`, `Counter.squareLower`)**:
    Consider the following three disjoint families of ordered pairs in $V(H)^2$:
-   * $\mathrm{Ubox} = \big\{ \big(f(U_i, s),\, f(V_i, t)\big) \;\big|\; i \in \operatorname{Fin} 27,\; s \in \operatorname{Fin} 144,\; t \in \operatorname{Fin} 294 \big\}$ of size $27 \times 144 \times 294 = 1{,}143{,}072$;
-   * $\mathrm{Rbox} = \big\{ \big(f(R_i, r),\, f(Z_i, v)\big) \;\big|\; i \in \operatorname{Fin} 27,\; r \in \operatorname{Fin} 127,\; v \in \operatorname{Fin} 3189 \big\}$ of size $27 \times 127 \times 3189 = 10{,}935{,}081$;
-   * $\mathrm{Wbox} = \big\{ \big(w_a,\, f(Y, b)\big) \;\big|\; a \in \operatorname{Fin} 54,\; b \in \operatorname{Fin} 1092 \big\}$ of size $54 \times 1092 = 58{,}968$.
+   * $\mathrm{Ubox} = \big\{ \big(f(U_i, s),\, f(V_i, t)\big) \;\big|\; i \in \mathrm{Fin}\,27,\; s \in \mathrm{Fin}\,144,\; t \in \mathrm{Fin}\,294 \big\}$ of size $27 \times 144 \times 294 = 1{,}143{,}072$;
+   * $\mathrm{Rbox} = \big\{ \big(f(R_i, r),\, f(Z_i, v)\big) \;\big|\; i \in \mathrm{Fin}\,27,\; r \in \mathrm{Fin}\,127,\; v \in \mathrm{Fin}\,3189 \big\}$ of size $27 \times 127 \times 3189 = 10{,}935{,}081$;
+   * $\mathrm{Wbox} = \big\{ \big(w_a,\, f(Y, b)\big) \;\big|\; a \in \mathrm{Fin}\,54,\; b \in \mathrm{Fin}\,1092 \big\}$ of size $54 \times 1092 = 58{,}968$.
 
    Every pair of distinct elements across $\mathrm{Ubox} \sqcup \mathrm{Rbox} \sqcup \mathrm{Wbox}$ is non-adjacent in $H^{\boxtimes 2}$, **regardless of how $w_0, \dots, w_{53}$ are connected to $U, V, Z, Y, K$**:
    * $\mathrm{Ubox}(i) \text{ vs } \mathrm{Ubox}(j)$: separated in coordinate 2 when $i \neq j \land \mathrm{adj}(i, j)$ (via $\mathrm{sep}(V_i, V_j)$), and in coordinate 1 when $i \neq j \land \neg\mathrm{adj}(i, j)$ (via $\mathrm{sep}(U_i, U_j)$).
