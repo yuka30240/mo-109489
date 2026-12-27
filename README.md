@@ -21,16 +21,19 @@ such that no finite well-covered simple graph $`H`$ containing $`G`$ as an induc
 
 Let $`G = (V, E)`$ be a finite simple (undirected, loopless) graph:
 
-1. **Independence number $`\alpha(G)`$**: the maximum cardinality of an independent set in $`G`$.
-2. **Strong graph power $`G^{\boxtimes k}`$**: the graph on $`V^k`$ in which two distinct $`k`$-tuples $`x \neq y`$ are adjacent if and only if for every coordinate $`i \in \lbrace 1, \dots, k\rbrace`$, either $`x_i = y_i`$ or $`\lbrace x_i, y_i\rbrace \in E`$.
-3. **Shannon capacity $`\Theta(G)`$**:
+**1. Independence number $`\alpha(G)`$**: the maximum cardinality of an independent set in $`G`$.
 
-   ```math
-   \Theta(G) = \sup_{k \ge 1} \alpha(G^{\boxtimes k})^{1/k} = \lim_{k \to \infty} \alpha(G^{\boxtimes k})^{1/k},
-   ```
+**2. Strong graph power $`G^{\boxtimes k}`$**: the graph on $`V^k`$ in which two distinct $`k`$-tuples $`x \neq y`$ are adjacent if and only if for every coordinate $`i \in \lbrace 1, \dots, k\rbrace`$, either $`x_i = y_i`$ or $`\lbrace x_i, y_i\rbrace \in E`$.
 
-   where equality between the supremum and the limit holds by supermultiplicativity $`\alpha(G^{\boxtimes (k+m)}) \ge \alpha(G^{\boxtimes k})\,\alpha(G^{\boxtimes m})`$.
-4. **Well-covered graph**: a graph in which every inclusion-maximal independent set has the same cardinality (equivalently, every maximal independent set has size $`\alpha(G)`$).
+**3. Shannon capacity $`\Theta(G)`$**:
+
+```math
+\Theta(G) = \sup_{k \ge 1} \alpha(G^{\boxtimes k})^{1/k} = \lim_{k \to \infty} \alpha(G^{\boxtimes k})^{1/k},
+```
+
+where equality between the supremum and the limit holds by supermultiplicativity $`\alpha(G^{\boxtimes (k+m)}) \ge \alpha(G^{\boxtimes k})\,\alpha(G^{\boxtimes m})`$.
+
+**4. Well-covered graph**: a graph in which every inclusion-maximal independent set has the same cardinality (equivalently, every maximal independent set has size $`\alpha(G)`$).
 
 **Question (MathOverflow 109489).** *Given a finite simple graph $`G`$, can one always add new vertices so that $`G`$ embeds as an induced subgraph into some finite well-covered simple graph $`H`$ with $`\alpha(H) = \alpha(G)`$ and $`\Theta(H) = \Theta(G)`$?*
 
@@ -95,13 +98,13 @@ All of these finite integer identities are verified directly inside Lean's trust
 
 Set $`M = 3483`$. The vertex set `Letter` of $`G`$ is a disjoint union of independent groups indexed by `Gr`:
 
-| Group family | Number of groups | Group size $`\mathrm{size}(g)`$ | Rank parameter $`p(g)`$ | PSD parameter $`q(g)`$ | Weight $`w_p = p/\mathrm{size}`$ | Weight $`w_q = q/\mathrm{size}`$ | Product $`w_p \cdot w_q`$ |
+| Group&nbsp;family | Number of groups | Group size $`\mathrm{size}(g)`$ | Rank parameter $`p(g)`$ | PSD parameter $`q(g)`$ | Weight $`w_p = p/\mathrm{size}`$ | Weight $`w_q = q/\mathrm{size}`$ | Product $`w_p \cdot w_q`$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | $`K`$ | $`1`$ | $`3483`$ | $`3483`$ | $`3483`$ | $`1`$ | $`1`$ | $`1`$ |
-| $`R_i`$ ($`i \in I`$) | $`27`$ | $`127`$ | $`129`$ | $`127^2 / 129`$ | $`129 / 127`$ | $`127 / 129`$ | $`1`$ |
-| $`U_i`$ ($`i \in I`$) | $`27`$ | $`144`$ | $`129`$ | $`144^2 / 129`$ | $`129 / 144`$ | $`144 / 129`$ | $`1`$ |
-| $`V_i`$ ($`i \in I`$) | $`27`$ | $`294`$ | $`294`$ | $`294`$ | $`1`$ | $`1`$ | $`1`$ |
-| $`Z_i`$ ($`i \in I`$) | $`27`$ | $`3189`$ | $`3189`$ | $`3189`$ | $`1`$ | $`1`$ | $`1`$ |
+| $`R_i\,(i \in I)`$ | $`27`$ | $`127`$ | $`129`$ | $`127^2 / 129`$ | $`129 / 127`$ | $`127 / 129`$ | $`1`$ |
+| $`U_i\,(i \in I)`$ | $`27`$ | $`144`$ | $`129`$ | $`144^2 / 129`$ | $`129 / 144`$ | $`144 / 129`$ | $`1`$ |
+| $`V_i\,(i \in I)`$ | $`27`$ | $`294`$ | $`294`$ | $`294`$ | $`1`$ | $`1`$ | $`1`$ |
+| $`Z_i\,(i \in I)`$ | $`27`$ | $`3189`$ | $`3189`$ | $`3189`$ | $`1`$ | $`1`$ | $`1`$ |
 | $`Y`$ | $`1`$ | $`1092`$ | $`1425`$ | $`837`$ | $`1425 / 1092`$ | $`837 / 1092`$ | $`\frac{1192725}{1192464} \gt 1`$ |
 
 The total number of vertices is:
@@ -129,41 +132,45 @@ All other pairs of distinct groups (in particular, $`K`$ versus everything outsi
 
 Let $`\mathcal{C} \subseteq V(G)^n`$ be any independent set in $`G^{\boxtimes n}`$, so any two distinct words $`c \neq c' \in \mathcal{C}`$ have at least one coordinate $`t`$ where $`c_t \neq c'_t`$ and $`\lbrace c_t, c'_t\rbrace \notin E(G)`$.
 
-1. **Weighted PSD Kernel Bound (`Counter.qbound`)**:
-   Using the inductive cone `Cone` of finite nonnegative sums of rank-one kernels $`v(x)v(y)`$, we construct a group kernel $`K_{\mathrm{group}}`$ from the 27-point centering kernel, $`X_u`$, and $`X_v`$ (with parameters $`\alpha = \frac{27 \cdot 127^2 / 129}{3483}`$ and $`\beta = \frac{9 \cdot 294}{3483}`$) satisfying $`K_{\mathrm{group}}(g, h) = -1`$ whenever $`\mathrm{sep}(g, h)`$ and $`1 + K_{\mathrm{group}}(g, g) \le M / q(g)`$. Multiplying $`(1 + K_{\mathrm{group}})`$ by an intra-group centering factor $`(1 + K_{\mathrm{clone}})`$ gives a kernel $`Q`$ on `Letter` such that:
-   * $`Q - 1 \in \mathrm{Cone}`$ (so $`\sum_{x, y} a_x a_y Q(x, y) \ge \left(\sum_x a_x\right)^2`$),
-   * $`Q(x, y) = 0`$ whenever $`x \neq y`$ and $`\lbrace x, y\rbrace \notin E(G)`$,
-   * $`w_q(x)\,Q(x, x) \le M`$ for all $`x \in V(G)`$.
+**1. Weighted PSD Kernel Bound (`Counter.qbound`)**:
 
-   Taking the $`n`$-fold tensor product $`B(c, c') = \prod_{t=1}^n Q(c_t, c'_t)`$ and evaluating against $`a(c) = \prod_{t=1}^n w_q(c_t) \gt 0`$, all off-diagonal terms vanish on $`\mathcal{C}`$, yielding:
+Using the inductive cone `Cone` of finite nonnegative sums of rank-one kernels $`v(x)v(y)`$, we construct a group kernel $`K_{\mathrm{group}}`$ from the 27-point centering kernel, $`X_u`$, and $`X_v`$ (with parameters $`\alpha = \frac{27 \cdot 127^2 / 129}{3483}`$ and $`\beta = \frac{9 \cdot 294}{3483}`$) satisfying $`K_{\mathrm{group}}(g, h) = -1`$ whenever $`\mathrm{sep}(g, h)`$ and $`1 + K_{\mathrm{group}}(g, g) \le M / q(g)`$. Multiplying $`(1 + K_{\mathrm{group}})`$ by an intra-group centering factor $`(1 + K_{\mathrm{clone}})`$ gives a kernel $`Q`$ on `Letter` such that:
 
-   ```math
-   \left(\sum_{c \in \mathcal{C}} a(c)\right)^2 \le \sum_{c \in \mathcal{C}} a(c)^2 B(c, c) \le M^n \sum_{c \in \mathcal{C}} a(c) \implies \sum_{c \in \mathcal{C}} \prod_{t=1}^n w_q(c_t) \le M^n.
-   ```
+* $`Q - 1 \in \mathrm{Cone}`$ (so $`\sum_{x, y} a_x a_y Q(x, y) \ge \left(\sum_x a_x\right)^2`$),
+* $`Q(x, y) = 0`$ whenever $`x \neq y`$ and $`\lbrace x, y\rbrace \notin E(G)`$,
+* $`w_q(x)\,Q(x, x) \le M`$ for all $`x \in V(G)`$.
 
-2. **Weighted Biorthogonal Rank Bound (`Counter.pbound`)**:
-   For each $`i \in I`$, choosing a pivot coordinate where $`p_B(i)`$ equals $`1`$ explicitly extends $`(p_A(i), p_B(i))`$ to dual bases of $`\mathbb{R}^7`$: 1 primal/dual vector used for $`V_i`$ (tensored with $`\mathbb{R}^{294}`$) and 6 complementary primal/dual vectors used for $`Z_i`$ (tensored with $`\mathbb{R}^{294}`$ and direct-summed with $`\mathbb{R}^{1425}`$, matching $`6 \times 294 + 1425 = 3189`$), while $`Y`$ occupies the back $`\mathbb{R}^{1425}`$ block. Notice that:
+Taking the $`n`$-fold tensor product $`B(c, c') = \prod_{t=1}^n Q(c_t, c'_t)`$ and evaluating against $`a(c) = \prod_{t=1}^n w_q(c_t) \gt 0`$, all off-diagonal terms vanish on $`\mathcal{C}`$, yielding:
 
-   ```math
-   7 \times 294 + 1425 = 2058 + 1425 = 3483 = M, \qquad 27 \times 129 = 3483 = M.
-   ```
+```math
+\left(\sum_{c \in \mathcal{C}} a(c)\right)^2 \le \sum_{c \in \mathcal{C}} a(c)^2 B(c, c) \le M^n \sum_{c \in \mathcal{C}} a(c) \implies \sum_{c \in \mathcal{C}} \prod_{t=1}^n w_q(c_t) \le M^n.
+```
 
-   Thus Channel 2 packs into $`\mathbb{R}^{3483}`$, Channel 1 packs $`R_i`$ and $`U_i`$ (which satisfy $`\neg\mathrm{sep}(R_i, U_i)`$) into the same $`i`$-th block of $`\mathbb{R}^{27 \times 129} \cong \mathbb{R}^{3483}`$, and $`K`$ uses the standard basis of $`\mathbb{R}^{3483}`$.
+**2. Weighted Biorthogonal Rank Bound (`Counter.pbound`)**:
 
-   Clearing rational denominators with $`\mathrm{den} = 127 \cdot 144 \cdot 1092`$, each vertex $`x`$ in group $`g`$ receives $`\mathrm{mult}(g) = \mathrm{den} \cdot p(g) / \mathrm{size}(g) \in \mathbb{N}`$ biorthogonal slot vectors in $`\mathbb{R}^{M \cdot \mathrm{den}}`$. Tensoring over $`n`$ coordinates produces $`\sum_{c \in \mathcal{C}} \prod_{t=1}^n \mathrm{mult}(c_t)`$ biorthogonal pairs in $`(\mathbb{R}^{M \cdot \mathrm{den}})^{\otimes n}`$, so matrix rank (`Counter.rankBound`) gives:
+For each $`i \in I`$, choosing a pivot coordinate where $`p_B(i)`$ equals $`1`$ explicitly extends $`(p_A(i), p_B(i))`$ to dual bases of $`\mathbb{R}^7`$: 1 primal/dual vector used for $`V_i`$ (tensored with $`\mathbb{R}^{294}`$) and 6 complementary primal/dual vectors used for $`Z_i`$ (tensored with $`\mathbb{R}^{294}`$ and direct-summed with $`\mathbb{R}^{1425}`$, matching $`6 \times 294 + 1425 = 3189`$), while $`Y`$ occupies the back $`\mathbb{R}^{1425}`$ block. Notice that:
 
-   ```math
-   \sum_{c \in \mathcal{C}} \prod_{t=1}^n \mathrm{mult}(c_t) \le (M \cdot \mathrm{den})^n \implies \sum_{c \in \mathcal{C}} \prod_{t=1}^n w_p(c_t) \le M^n.
-   ```
+```math
+7 \times 294 + 1425 = 2058 + 1425 = 3483 = M, \qquad 27 \times 129 = 3483 = M.
+```
 
-3. **Cauchy–Schwarz Synthesis (`Counter.length_bound`, `Counter.alpha_upper`)**:
-   Since $`w_p(x)\,w_q(x) \ge 1`$ for every $`x \in V(G)`$ (`Counter.pq`), Cauchy–Schwarz gives:
+Thus Channel 2 packs into $`\mathbb{R}^{3483}`$, Channel 1 packs $`R_i`$ and $`U_i`$ (which satisfy $`\neg\mathrm{sep}(R_i, U_i)`$) into the same $`i`$-th block of $`\mathbb{R}^{27 \times 129} \cong \mathbb{R}^{3483}`$, and $`K`$ uses the standard basis of $`\mathbb{R}^{3483}`$.
 
-   ```math
-   |\mathcal{C}| \le \sum_{c \in \mathcal{C}} \sqrt{\prod_{t=1}^n w_p(c_t)} \sqrt{\prod_{t=1}^n w_q(c_t)} \le \sqrt{\sum_{c \in \mathcal{C}} \prod_{t=1}^n w_p(c_t)} \sqrt{\sum_{c \in \mathcal{C}} \prod_{t=1}^n w_q(c_t)} \le \sqrt{M^n}\sqrt{M^n} = M^n.
-   ```
+Clearing rational denominators with $`\mathrm{den} = 127 \cdot 144 \cdot 1092`$, each vertex $`x`$ in group $`g`$ receives $`\mathrm{mult}(g) = \mathrm{den} \cdot p(g) / \mathrm{size}(g) \in \mathbb{N}`$ biorthogonal slot vectors in $`\mathbb{R}^{M \cdot \mathrm{den}}`$. Tensoring over $`n`$ coordinates produces $`\sum_{c \in \mathcal{C}} \prod_{t=1}^n \mathrm{mult}(c_t)`$ biorthogonal pairs in $`(\mathbb{R}^{M \cdot \mathrm{den}})^{\otimes n}`$, so matrix rank (`Counter.rankBound`) gives:
 
-   Hence $`\alpha(G^{\boxtimes n}) \le 3483^n`$ for every $`n \ge 1`$, so $`\Theta(G) \le 3483`$. Since $`K`$ is an independent set of size $`3483`$, we conclude $`\alpha(G) = \Theta(G) = 3483`$.
+```math
+\sum_{c \in \mathcal{C}} \prod_{t=1}^n \mathrm{mult}(c_t) \le (M \cdot \mathrm{den})^n \implies \sum_{c \in \mathcal{C}} \prod_{t=1}^n w_p(c_t) \le M^n.
+```
+
+**3. Cauchy–Schwarz Synthesis (`Counter.length_bound`, `Counter.alpha_upper`)**:
+
+Since $`w_p(x)\,w_q(x) \ge 1`$ for every $`x \in V(G)`$ (`Counter.pq`), Cauchy–Schwarz gives:
+
+```math
+|\mathcal{C}| \le \sum_{c \in \mathcal{C}} \sqrt{\prod_{t=1}^n w_p(c_t)} \sqrt{\prod_{t=1}^n w_q(c_t)} \le \sqrt{\sum_{c \in \mathcal{C}} \prod_{t=1}^n w_p(c_t)} \sqrt{\sum_{c \in \mathcal{C}} \prod_{t=1}^n w_q(c_t)} \le \sqrt{M^n}\sqrt{M^n} = M^n.
+```
+
+Hence $`\alpha(G^{\boxtimes n}) \le 3483^n`$ for every $`n \ge 1`$, so $`\Theta(G) \le 3483`$. Since $`K`$ is an independent set of size $`3483`$, we conclude $`\alpha(G) = \Theta(G) = 3483`$.
 
 ---
 
@@ -171,37 +178,42 @@ Let $`\mathcal{C} \subseteq V(G)^n`$ be any independent set in $`G^{\boxtimes n}
 
 Suppose $`f : G \hookrightarrow H`$ is an induced subgraph embedding into a finite well-covered simple graph $`H`$.
 
-1. **Forced new vertices (`Counter.newLetters`)**:
-   The image $`f(K)`$ is an independent set of size $`3483`$, so $`\alpha(H) \ge 3483`$. Meanwhile, $`\mathcal{R} = \bigsqcup_{i \in I} R_i`$ is an independent set in $`G`$ of size $`27 \times 127 = 3429`$ (since $`\mathrm{sep}(R_i, R_j)`$ holds for all $`i \neq j`$). Extending $`f(\mathcal{R})`$ to a maximal independent set $`T \subseteq V(H)`$ and applying `WellCovered H` gives $`|T| = \alpha(H) \ge 3483`$. Thus $`T \setminus f(\mathcal{R})`$ contains at least $`3483 - 3429 = 54`$ distinct vertices $`w_0, \dots, w_{53} \in V(H)`$ that are:
-   * pairwise non-adjacent in $`H`$, and
-   * non-adjacent in $`H`$ to every vertex of $`f(\mathcal{R})`$.
+**1. Forced new vertices (`Counter.newLetters`)**:
 
-2. **Three families of rectangles in $`H^{\boxtimes 2}`$ (`Counter.rect`, `Counter.rectApart`, `Counter.squareLower`)**:
-   Consider the following three disjoint families of ordered pairs in $`V(H)^2`$:
-   * $`\mathrm{Ubox} = \bigl\lbrace \big(f(U_i, s),\, f(V_i, t)\big) \;\bigm|\; i \in \mathrm{Fin}\,27,\; s \in \mathrm{Fin}\,144,\; t \in \mathrm{Fin}\,294 \bigr\rbrace`$ of size $`27 \times 144 \times 294 = 1{,}143{,}072`$;
-   * $`\mathrm{Rbox} = \bigl\lbrace \big(f(R_i, r),\, f(Z_i, v)\big) \;\bigm|\; i \in \mathrm{Fin}\,27,\; r \in \mathrm{Fin}\,127,\; v \in \mathrm{Fin}\,3189 \bigr\rbrace`$ of size $`27 \times 127 \times 3189 = 10{,}935{,}081`$;
-   * $`\mathrm{Wbox} = \bigl\lbrace \big(w_a,\, f(Y, b)\big) \;\bigm|\; a \in \mathrm{Fin}\,54,\; b \in \mathrm{Fin}\,1092 \bigr\rbrace`$ of size $`54 \times 1092 = 58{,}968`$.
+The image $`f(K)`$ is an independent set of size $`3483`$, so $`\alpha(H) \ge 3483`$. Meanwhile, $`\mathcal{R} = \bigsqcup_{i \in I} R_i`$ is an independent set in $`G`$ of size $`27 \times 127 = 3429`$ (since $`\mathrm{sep}(R_i, R_j)`$ holds for all $`i \neq j`$). Extending $`f(\mathcal{R})`$ to a maximal independent set $`T \subseteq V(H)`$ and applying `WellCovered H` gives $`|T| = \alpha(H) \ge 3483`$. Thus $`T \setminus f(\mathcal{R})`$ contains at least $`3483 - 3429 = 54`$ distinct vertices $`w_0, \dots, w_{53} \in V(H)`$ that are:
 
-   Every pair of distinct elements across $`\mathrm{Ubox} \sqcup \mathrm{Rbox} \sqcup \mathrm{Wbox}`$ is non-adjacent in $`H^{\boxtimes 2}`$, **regardless of how $`w_0, \dots, w_{53}`$ are connected to $`U, V, Z, Y, K`$**:
-   * $`\mathrm{Ubox}(i) \text{ vs } \mathrm{Ubox}(j)`$: separated in coordinate 2 when $`i \neq j \land \mathrm{adj}(i, j)`$ (via $`\mathrm{sep}(V_i, V_j)`$), and in coordinate 1 when $`i \neq j \land \neg\mathrm{adj}(i, j)`$ (via $`\mathrm{sep}(U_i, U_j)`$).
-   * $`\mathrm{Ubox}(i) \text{ vs } \mathrm{Rbox}(j)`$: separated in coordinate 2 when $`i = j`$ (via $`\mathrm{sep}(V_i, Z_i)`$), and in coordinate 1 when $`i \neq j`$ (via $`\mathrm{sep}(U_i, R_j)`$).
-   * $`\mathrm{Ubox}(i) \text{ vs } \mathrm{Wbox}`$: always separated in **coordinate 2** via $`\mathrm{sep}(V_i, Y)`$.
-   * $`\mathrm{Rbox} \text{ vs } \mathrm{Wbox}`$: always separated in **coordinate 1** because every $`w_a`$ is non-adjacent to $`f(\mathcal{R})`$.
-   * $`\mathrm{Rbox} \text{ vs } \mathrm{Rbox}`$ and $`\mathrm{Wbox} \text{ vs } \mathrm{Wbox}`$: separated in coordinate 1 across distinct first letters and in coordinate 2 within the same first letter.
+* pairwise non-adjacent in $`H`$, and
+* non-adjacent in $`H`$ to every vertex of $`f(\mathcal{R})`$.
 
-   Summing the cardinalities gives an independent set in $`H^{\boxtimes 2}`$ of size:
+**2. Three families of rectangles in $`H^{\boxtimes 2}`$ (`Counter.rect`, `Counter.rectApart`, `Counter.squareLower`)**:
 
-   ```math
-   1{,}143{,}072 + 10{,}935{,}081 + 58{,}968 = 12{,}137{,}121 \gt 12{,}131{,}289 = 3483^2.
-   ```
+Consider the following three disjoint families of ordered pairs in $`V(H)^2`$:
 
-   Therefore,
+* $`\mathrm{Ubox} = \bigl\lbrace \big(f(U_i, s),\, f(V_i, t)\big) \;\bigm|\; i \in \mathrm{Fin}\,27,\; s \in \mathrm{Fin}\,144,\; t \in \mathrm{Fin}\,294 \bigr\rbrace`$ of size $`27 \times 144 \times 294 = 1{,}143{,}072`$;
+* $`\mathrm{Rbox} = \bigl\lbrace \big(f(R_i, r),\, f(Z_i, v)\big) \;\bigm|\; i \in \mathrm{Fin}\,27,\; r \in \mathrm{Fin}\,127,\; v \in \mathrm{Fin}\,3189 \bigr\rbrace`$ of size $`27 \times 127 \times 3189 = 10{,}935{,}081`$;
+* $`\mathrm{Wbox} = \bigl\lbrace \big(w_a,\, f(Y, b)\big) \;\bigm|\; a \in \mathrm{Fin}\,54,\; b \in \mathrm{Fin}\,1092 \bigr\rbrace`$ of size $`54 \times 1092 = 58{,}968`$.
 
-   ```math
-   \Theta(H) \ge \sqrt{\alpha(H^{\boxtimes 2})} \ge \sqrt{12{,}137{,}121} \approx 3483.8371 \gt 3483 \ge \Theta(G),
-   ```
+Every pair of distinct elements across $`\mathrm{Ubox} \sqcup \mathrm{Rbox} \sqcup \mathrm{Wbox}`$ is non-adjacent in $`H^{\boxtimes 2}`$, **regardless of how $`w_0, \dots, w_{53}`$ are connected to $`U, V, Z, Y, K`$**:
 
-   contradicting $`\Theta(H) = \Theta(G)`$.
+* $`\mathrm{Ubox}(i) \text{ vs } \mathrm{Ubox}(j)`$: separated in coordinate 2 when $`i \neq j \land \mathrm{adj}(i, j)`$ (via $`\mathrm{sep}(V_i, V_j)`$), and in coordinate 1 when $`i \neq j \land \neg\mathrm{adj}(i, j)`$ (via $`\mathrm{sep}(U_i, U_j)`$).
+* $`\mathrm{Ubox}(i) \text{ vs } \mathrm{Rbox}(j)`$: separated in coordinate 2 when $`i = j`$ (via $`\mathrm{sep}(V_i, Z_i)`$), and in coordinate 1 when $`i \neq j`$ (via $`\mathrm{sep}(U_i, R_j)`$).
+* $`\mathrm{Ubox}(i) \text{ vs } \mathrm{Wbox}`$: always separated in **coordinate 2** via $`\mathrm{sep}(V_i, Y)`$.
+* $`\mathrm{Rbox} \text{ vs } \mathrm{Wbox}`$: always separated in **coordinate 1** because every $`w_a`$ is non-adjacent to $`f(\mathcal{R})`$.
+* $`\mathrm{Rbox} \text{ vs } \mathrm{Rbox}`$ and $`\mathrm{Wbox} \text{ vs } \mathrm{Wbox}`$: separated in coordinate 1 across distinct first letters and in coordinate 2 within the same first letter.
+
+Summing the cardinalities gives an independent set in $`H^{\boxtimes 2}`$ of size:
+
+```math
+1{,}143{,}072 + 10{,}935{,}081 + 58{,}968 = 12{,}137{,}121 \gt 12{,}131{,}289 = 3483^2.
+```
+
+Therefore,
+
+```math
+\Theta(H) \ge \sqrt{\alpha(H^{\boxtimes 2})} \ge \sqrt{12{,}137{,}121} \approx 3483.8371 \gt 3483 \ge \Theta(G),
+```
+
+contradicting $`\Theta(H) = \Theta(G)`$.
 
 ---
 
