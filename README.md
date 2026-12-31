@@ -1,5 +1,7 @@
 # A Formal Disproof of MathOverflow 109489 in Lean 4
 
+[![DOI](https://zenodo.org/badge/github/1514091769.svg)](https://doi.org/10.5281/zenodo.25835514)
+
 This repository provides a self-contained, formally verified disproof in **Lean 4** (depending only on **Mathlib**) of **MathOverflow Question 109489**: *"Making a graph well-covered without changing its Shannon capacity"*, posed by Tobias Fritz in October 2012.
 
 The proof was constructed in collaboration with AI agent (Codex + GPT-6.2 Astra) for the [Left to Solve](https://lefttosolve.com/) project, where it has been merged as [`proofs/mo-109489.lean`](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-109489.lean) against the project's formal statement [`statements/mo-109489.lean`](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-109489.lean). This repository repackages both the statement and the disproof as a standalone Lake project.
